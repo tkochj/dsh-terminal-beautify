@@ -2,7 +2,22 @@
 
 # Terminal beautification
 
-Terminal beautification for DeepSeek Harness (DSH) in **DSH Web** and **DSH Desktop**, with a bundled **Miku · Seaside** moving wallpaper on a fresh install, a private, self-service video and picture backdrop library, in-Settings controls, and optional on-demand FFmpeg setup for adding new media. When several terminals are visible in the right sidebar (tabs, split or floating panes, and terminals opened automatically by an Agent), they share one current backdrop and one backdrop library. Experimental adaptive text contrast and a wallpaper-derived palette are included, along with a wallpaper brightness slider running from the original darkened look to brighter artwork.
+Set an image or video as the backdrop for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) terminals. Open the right sidebar to see **Miku · Seaside**. Choose another backdrop once and every visible split or floating terminal in the same window updates.
+
+[Install or upgrade](#install) · [View a DSH Web screenshot](https://github.com/tkochj/dsh-terminal-beautify/blob/main/docs/terminal-web.png) · [npm package](https://www.npmjs.com/package/dsh-terminal-beautify) · [Changelog](CHANGELOG.md)
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/tkochj/dsh-terminal-beautify/main/docs/terminal-preview.webp" width="360" alt="Commands and test output over the animated Miku Seaside wallpaper">
+  <br><sub>This preview combines captured terminal text with the bundled video. Typing has been retimed.</sub>
+</p>
+
+**Quick install for Web**
+
+```sh
+dsh plugin --profile web add dsh-terminal-beautify@1.6.0
+```
+
+**Desktop** users can add `dsh-terminal-beautify@1.6.0` on the Plugins page. Open **Settings → Terminal beautification** to pause playback, adjust brightness, or try adaptive text contrast. Only importing your own images or videos requires FFmpeg and ffprobe.
 
 `dsh-terminal-beautify@1.6.0` · DSH Web 0.4.0-alpha.1 · DSH Desktop 0.3.0-rc.5 · ~1.7 MB core package with no bundled FFmpeg · MIT for code (see [LICENSE](LICENSE) and [NOTICE](NOTICE.md))
 
@@ -73,7 +88,7 @@ On a machine where DSH is installed and signed in, install or upgrade from npm:
 dsh plugin --profile web add dsh-terminal-beautify@1.6.0
 ```
 
-`add` updates this profile's dependency to the requested version; upgrading from 1.4.x to 1.6.0 is the same single command, with no prior uninstall needed. After installing or upgrading, confirm **dsh-terminal-beautify** shows 1.5.0 and is enabled on the Plugins page; if the UI does not update immediately, refresh the page or restart `dsh web`. For other non-desktop profiles replace `web` with the profile name (the visual backdrop library exists only in profiles with a Web client).
+`add` updates this profile's dependency to the requested version; upgrading from 1.4.x to 1.6.0 is the same single command, with no prior uninstall needed. After installing or upgrading, confirm **dsh-terminal-beautify** shows 1.6.0 and is enabled on the Plugins page; if the UI does not update immediately, refresh the page or restart `dsh web`. For other non-desktop profiles replace `web` with the profile name (the visual backdrop library exists only in profiles with a Web client).
 
 > Omitting `@1.6.0` installs npm's `latest` tag; pin the version explicitly when you need a fixed release.
 

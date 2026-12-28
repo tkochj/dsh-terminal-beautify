@@ -2,9 +2,22 @@
 
 # 终端美化
 
-**终端美化**为 [DeepSeek Harness](https://github.com/deepseek-ai)（dsh）在 **DSH Web** 与 **DSH Desktop** 中的终端增加会动的壁纸，并内置一个完全自助的**终端背景库**。**首次安装的默认壁纸就是内置的初音未来《海边》**，不需要准备任何素材或运行额外命令。右侧同时打开多个可见终端（标签、分屏或浮动窗格，以及 Agent 自动打开的终端）时，它们共用同一份背景与同一个背景库。你还可以启用实验性的智能文字对比度、跟随壁纸配色，并在原版压暗观感到更明亮之间逐档调节壁纸亮度。
+给 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 的终端换上图片或视频壁纸。打开右侧终端就能看到初音未来《海边》。换一次背景，同一窗口里的分屏和浮动终端一起更新。
 
-Terminal beautification for DeepSeek Harness across DSH Web and DSH Desktop terminals, featuring a bundled default Miku wallpaper, a private video and picture backdrop library, multi-terminal support, in-Settings controls, and optional on-demand FFmpeg setup for adding new media.
+[安装与升级](#安装) · [查看实机截图](https://github.com/tkochj/dsh-terminal-beautify/blob/main/docs/terminal-web.png) · [npm 包](https://www.npmjs.com/package/dsh-terminal-beautify) · [更新记录](CHANGELOG.md)
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/tkochj/dsh-terminal-beautify/main/docs/terminal-preview.webp" width="360" alt="初音未来《海边》动态壁纸下的终端命令和测试输出">
+  <br><sub>演示由本机终端文字与内置壁纸原片合成，打字节奏经过调整。</sub>
+</p>
+
+**Web 快速安装**
+
+```sh
+dsh plugin --profile web add dsh-terminal-beautify@1.6.0
+```
+
+**Desktop** 在「插件」页添加 `dsh-terminal-beautify@1.6.0`。安装后打开「设置 → 终端美化」，可以暂停播放、调节亮度或开启实验性的智能文字对比度。播放内置壁纸无需 FFmpeg，导入自己的图片或视频时才需要 FFmpeg 和 ffprobe。
 
 `dsh-terminal-beautify@1.6.0` · DSH Web 0.4.0-alpha.1 · DSH Desktop 0.3.0-rc.5 · 核心包约 1.7 MB，不内置 FFmpeg · MIT（代码）· 详见 [LICENSE](LICENSE) 与 [NOTICE](NOTICE.md)
 
