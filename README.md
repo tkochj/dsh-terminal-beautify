@@ -14,12 +14,12 @@
 **Web 快速安装**
 
 ```sh
-dsh plugin --profile web add dsh-terminal-beautify@1.6.0
+dsh plugin --profile web add dsh-terminal-beautify@1.6.1
 ```
 
-**Desktop** 在「插件」页添加 `dsh-terminal-beautify@1.6.0`。安装后打开「设置 → 终端美化」，可以暂停播放、调节亮度或开启实验性的智能文字对比度。播放内置壁纸无需 FFmpeg，导入自己的图片或视频时才需要 FFmpeg 和 ffprobe。
+**Desktop** 在「插件」页添加 `dsh-terminal-beautify@1.6.1`。安装后打开「设置 → 终端美化」，可以暂停播放、调节亮度或开启实验性的智能文字对比度。播放内置壁纸无需 FFmpeg，导入自己的图片或视频时才需要 FFmpeg 和 ffprobe。
 
-`dsh-terminal-beautify@1.6.0` · DSH Web 0.4.0-alpha.1 · DSH Desktop 0.3.0-rc.5 · 核心包约 1.7 MB，不内置 FFmpeg · MIT（代码）· 详见 [LICENSE](LICENSE) 与 [NOTICE](NOTICE.md)
+`dsh-terminal-beautify@1.6.1` · DSH Web 0.4.1-alpha.2（另有 0.4.0-alpha.1 / 0.3.0-rc.5 验证记录）· DSH Desktop 0.3.0-rc.5 · 核心包约 1.7 MB，不内置 FFmpeg · MIT（代码）· 详见 [LICENSE](LICENSE) 与 [NOTICE](NOTICE.md)
 
 ## 特性
 
@@ -40,7 +40,7 @@ dsh plugin --profile web add dsh-terminal-beautify@1.6.0
 
 | 项目 | 要求 |
 | --- | --- |
-| DSH | 本发布的验证范围：**DSH Web `0.4.0-alpha.1`** 与 **DSH Desktop `0.3.0-rc.5`**。二者渲染层均使用 `web` 客户端平台（`package.json` 的 `dsh.client.platform` 保持 `web`）。`engines.dsh = >=0.3.0-rc.4` 保持不变以兼容已有安装，其他版本尚未逐一验证。 |
+| DSH | 1.6.1 起的验证范围：**DSH Web `0.4.1-alpha.2`**（Host 路由、slots 与内置资源，见「兼容性与限制」）以及 1.5.0 / 1.6.0 的 **DSH Web `0.4.0-alpha.1`**、**DSH Desktop `0.3.0-rc.5`** 记录。渲染层均使用 `web` 客户端平台（`package.json` 的 `dsh.client.platform` 保持 `web`）。`engines.dsh = >=0.3.0-rc.4` 保持不变以兼容已有安装（SemVer 预发布规则下也接受 `0.4.1-alpha.2`），其他版本尚未逐一验证。 |
 | Node.js | 22 或更新版本（Host 半侧；DSH Desktop 使用其内置运行时） |
 | 浏览器 / 渲染层 | 支持 container queries 的现代 Chromium 渲染层（Web GUI 与 Desktop 内置渲染层）。可见性判断优先用 `Element.checkVisibility`，不支持时回退到计算样式。 |
 | `ffmpeg.exe` / `ffprobe.exe` | **可选，仅添加新素材时需要**；播放内置初音壁纸、暂停/播放、开关美化、切换已有背景都不需要。Windows x64 支持一键下载；其他平台可手动安装并指定路径。 |
@@ -86,12 +86,12 @@ Windows x64 的媒体工具区域与背景库缺工具面板会在内置下载�
 在安装并登录过 DSH 的机器上，从 npm 安装或升级：
 
 ```powershell
-dsh plugin --profile web add dsh-terminal-beautify@1.6.0
+dsh plugin --profile web add dsh-terminal-beautify@1.6.1
 ```
 
-`add` 会把该 profile 的依赖更新到指定版本；从 1.4.x 升级到 1.6.0 同样执行这一条即可，无需先卸载。安装或升级后在插件管理页确认 **dsh-terminal-beautify** 显示为 1.6.0 且已启用；如界面没立即出现，刷新页面或重启 `dsh web`。其他非 desktop profile 把 `web` 换成对应名称（可视化背景库只存在于带 Web 客户端的 profile）。
+`add` 会把该 profile 的依赖更新到指定版本；从 1.4.x 升级到 1.6.1 同样执行这一条即可，无需先卸载。安装或升级后在插件管理页确认 **dsh-terminal-beautify** 显示为 1.6.1 且已启用；如界面没立即出现，刷新页面或重启 `dsh web`。其他非 desktop profile 把 `web` 换成对应名称（可视化背景库只存在于带 Web 客户端的 profile）。
 
-> 省略 `@1.6.0` 会读取 npm 的 `latest`；需要固定版本时请写明版本号。
+> 省略 `@1.6.1` 会读取 npm 的 `latest`；需要固定版本时请写明版本号。
 
 Web 升级沿用原数据：本机背景库、手动选择的 FFmpeg 路径与托管下载的 FFmpeg 都保存在原数据目录，美化开关仍使用浏览器来源的 `localStorage` 键 `dsh-terminal-ambience:beautify`，均无需重新导入或重新设置。
 
@@ -101,11 +101,11 @@ Web 升级沿用原数据：本机背景库、手动选择的 FFmpeg 路径与�
 
 1. 打开 DeepSeek Harness 桌面应用，进入 **「插件」** 页。
 2. 若仍装有旧包 `dsh-terminal-ambience` 或同名旧版 `dsh-terminal-beautify`（如 1.4.x），先在插件详情页移除它。桌面插件管理器不支持对第三方插件同名覆盖安装；不要同时启用两个插件。
-3. 在安装来源中添加 **`dsh-terminal-beautify@1.6.0`**（npm 包、Git 仓库/本地目录或发布 tarball 均可）。
-4. 安装完成后，如插件显示为已关闭，点击「立即启用」；确认 **dsh-terminal-beautify** 显示为 1.6.0 且「运行中」。如界面没有立即出现，刷新或重启桌面应用。
+3. 在安装来源中添加 **`dsh-terminal-beautify@1.6.1`**（npm 包、Git 仓库/本地目录或发布 tarball 均可）。
+4. 安装完成后，如插件显示为已关闭，点击「立即启用」；确认 **dsh-terminal-beautify** 显示为 1.6.1 且「运行中」。如界面没有立即出现，刷新或重启桌面应用。
 5. 打开右侧终端即可看到当前背景；在「设置 → 终端美化」中可更换背景、查看或准备媒体工具。
 
-桌面端同样沿用已有数据与偏好：在 Desktop profile 内移除旧包、移除 1.4.x 后重装 1.6.0，都不会改动本机 `terminal-ambience` 数据目录（已上传的背景库、`tools.json` 中的手动 FFmpeg 路径与 `tools/ffmpeg/...` 下的托管 FFmpeg 都保留），美化开关偏好仍保存在桌面渲染层来源 `dsh-app://app` 的 `localStorage` 键 `dsh-terminal-ambience:beautify`，无需重新导入或重新安装 FFmpeg。Web 与 Desktop 的美化开关分别保存在各自渲染层来源的 `localStorage` 中，默认不互通；背景库与 FFmpeg 数据按「存储与隐私」的数据目录解析，常规桌面启动与 Web 回退目录都落在 `<DSH_HOME 或 ~\.dsh>\terminal-ambience`，因此通常指向同一份背景库。
+桌面端同样沿用已有数据与偏好：在 Desktop profile 内移除旧包、移除 1.4.x 后重装 1.6.1，都不会改动本机 `terminal-ambience` 数据目录（已上传的背景库、`tools.json` 中的手动 FFmpeg 路径与 `tools/ffmpeg/...` 下的托管 FFmpeg 都保留），美化开关偏好仍保存在桌面渲染层来源 `dsh-app://app` 的 `localStorage` 键 `dsh-terminal-ambience:beautify`，无需重新导入或重新安装 FFmpeg。Web 与 Desktop 的美化开关分别保存在各自渲染层来源的 `localStorage` 中，默认不互通；背景库与 FFmpeg 数据按「存储与隐私」的数据目录解析，常规桌面启动与 Web 回退目录都落在 `<DSH_HOME 或 ~\.dsh>\terminal-ambience`，因此通常指向同一份背景库。
 
 ### 从 GitHub 源码安装（Web / 其他非 desktop profile）
 
@@ -118,21 +118,21 @@ dsh plugin --profile web add link:E:\path\to\dsh-terminal-beautify
 
 ### 从发布 tarball 安装（Web / 其他非 desktop profile）
 
-GitHub Releases 和 npm pack 都提供 `dsh-terminal-beautify-1.6.0.tgz`。在 DSH 插件管理器中选择该 tarball 安装，或：
+GitHub Releases 和 npm pack 都提供 `dsh-terminal-beautify-1.6.1.tgz`。在 DSH 插件管理器中选择该 tarball 安装，或：
 
 ```powershell
-dsh plugin --profile web add E:\downloads\dsh-terminal-beautify-1.6.0.tgz
+dsh plugin --profile web add E:\downloads\dsh-terminal-beautify-1.6.1.tgz
 ```
 
 桌面端请在桌面应用「插件」页的安装来源中选择该 tarball。
 
 ### 从旧包迁移
 
-旧包 `dsh-terminal-ambience` 已废弃，不再接收更新。请先在插件管理页（桌面端为桌面应用的「插件」页）移除旧插件，再按上面的步骤安装 `dsh-terminal-beautify@1.6.0`，不要同时启用两者。Web 端对应的命令行顺序为：
+旧包 `dsh-terminal-ambience` 已废弃，不再接收更新。请先在插件管理页（桌面端为桌面应用的「插件」页）移除旧插件，再按上面的步骤安装 `dsh-terminal-beautify@1.6.1`，不要同时启用两者。Web 端对应的命令行顺序为：
 
 ```powershell
 dsh plugin --profile web remove dsh-terminal-ambience
-dsh plugin --profile web add dsh-terminal-beautify@1.6.0
+dsh plugin --profile web add dsh-terminal-beautify@1.6.1
 ```
 
 已上传的背景库、已选的 FFmpeg 路径（`<dataDir>/tools.json`）、托管 FFmpeg 与美化偏好沿用原来的本机存储位置与键名，切换后无需重新导入或重新设置；不同 `DSH_HOME` / profile 环境各自解析自己的数据目录（见「存储与隐私」）。
@@ -205,6 +205,7 @@ DSH 的右侧栏可以同时显示多个终端：最多两个水平停靠的分�
 
 ## 兼容性与限制
 
+- **1.6.1：适配 DSH `0.4.1-alpha.2`。** DSH `0.4.1-alpha.1` 起 Cordis 把函数插件按 effect 调用，`apply(ctx)` 的返回值必须是 `undefined`、`null` 或有效 effect；1.6.0 的 Host 入口返回了内部 `host` 对象，插件因此以 `TypeError('Invalid effect')` 加载失败（媒体与背景库路由全部 404）。1.6.1 不再返回该对象（`createAmbienceHost()` 仍单独导出），并在 `test/host.test.mjs` 中固定该契约。客户端入口本就返回 `undefined`，`slots.inject` / `slots.register` / `locale.register` 的用法未变；终端 DOM 选择器（`section[data-sidebar-terminal]`、`div:has(> .xterm)`）与 `--terminal-cursor*` 变量在 `0.4.1-alpha.2` 中仍存在。`engines.dsh` 保持 `>=0.3.0-rc.4`（预发布匹配下接受 `0.4.1-alpha.2`）。
 - 为兼容已有安装，内部接口前缀 `/terminal-ambience/*`、环境变量 `DSH_TERMINAL_AMBIENCE_*`、本机数据目录名 `terminal-ambience` 与浏览器偏好键 `dsh-terminal-ambience:beautify` 保留旧标识；它们属于内部实现，不是当前的 npm 包名或仓库名。根相对 URL 在 Web 与 Desktop 共用，Desktop 经 `dsh-app://app` 同源协议转发。
 - 终端美化通过 portal 在 `section[data-sidebar-terminal]` 内叠加背景层，不修改 xterm 自身节点；设置页使用 `settings.section` 槽，背景库使用 body 级固定模态层。1.5.0 的验证范围为 DSH Web `0.4.0-alpha.1` 与 DSH Desktop `0.3.0-rc.5`（1.4.x 曾在 DSH `0.3.0-rc.4` 上验证）。1.6.0 新增的客户端功能已在 DSH Web `0.4.0-alpha.1` 真机验证（原版亮度智能字体、ANSI 输出、亮度滑块三档与刷新持久化）；DSH Desktop `0.3.0-rc.5` 尚未对 1.6.0 新增功能重新做实机验收。多终端可见性还依赖 `[data-sidebar-terminal]` 正文、dockkit 活动标记 `[data-dockkit-pane-active]` / `[data-dockkit-float-active]`、隐藏相关属性（`hidden`、`aria-hidden`、`inert`、`data-sidebar-right-open`）与右侧面板的 `transitionend` / `transitioncancel` 事件；这些是宿主未公开的 DOM 约定，DSH 升级后若更改可能需要同步更新选择器并重新回归。
 - 所有可见终端（最多两个水平停靠的分屏窗格，另可叠加多个浮动终端）共用同一份当前背景、同一个背景库与同一套美化 / 播放设置，不能为不同窗格各自选择不同背景。背景 / 背景库变更在同一 DSH 窗口内的可见终端之间即时同步；不同窗口或浏览器标签页之间不保证实时推送，重新挂载或聚焦后读取 Host 保存的当前背景。

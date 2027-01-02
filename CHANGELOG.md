@@ -2,6 +2,19 @@
 
 All notable public changes to 终端美化 (`dsh-terminal-beautify`, formerly `dsh-terminal-ambience`) are recorded here. The format follows Keep a Changelog and the project uses SemVer.
 
+## [1.6.1] - 2027-01-02
+
+### Fixed
+
+- **DSH `0.4.1-alpha.2` compatibility.** Since DSH `0.4.1-alpha.1`, Cordis invokes function plugins as effects and validates their return value (`cordis-class-dispatch` upgrade guide): anything other than `undefined`, `null`, a disposer/effect, a promise, or an (async) iterator fails the fiber with `TypeError('Invalid effect')`. The Host entry `apply(ctx)` in `index.js` returned the internal `host` object, so after the DSH update the `terminal-ambience` plugin row went `failed` with diagnostic `Invalid effect`, and `/terminal-ambience/media/*` plus `/terminal-ambience/api/*` stopped being served (404). `apply()` now returns nothing; `createAmbienceHost()` remains exported for tests and embedders. The two `ctx.effect(() => ctx.webServer.register(...), label)` calls are unchanged and already return proper disposers.
+- `test/host.test.mjs` now asserts that `apply(ctx)` returns `undefined`, so a non-effect return value cannot silently come back. `test/desktop-compat.test.mjs` additionally checks that `engines.dsh` accepts `0.4.1-alpha.2`.
+
+### Compatibility
+
+- Verified against the running DSH Web `0.4.1-alpha.2`: the profile plugin row `include:terminal-ambience` reports `fiberPhase: active` after reloading the files, the authenticated `/terminal-ambience/media/manifest.json` request returns the bundled `builtin-miku` manifest, and the client registrations in `settings.section` (order 30) and `shell.overlay` (order 250) are both live. The client half and its slot/locale usage needed no change.
+- `engines.dsh` stays `>=0.3.0-rc.4`: SemVer prerelease matching accepts `0.4.1-alpha.2`, `0.4.0-alpha.1`, `0.3.0-rc.5` and rejects 0.2.x. Package version `1.6.1`; README / README.en validation range and install commands now name `1.6.1`.
+- Not re-verified in this release: DSH Desktop `0.3.0-rc.5`, live terminal backdrop rendering on `0.4.1-alpha.2`, FFmpeg-dependent uploads (the local environment has no FFmpeg, so the FFmpeg-dependent library/media-tools tests fail for that environmental reason only). The 1.5.0 / 1.6.0 Desktop caveats above still apply.
+
 ## [1.6.0] - 2026-12-26
 
 ### Added

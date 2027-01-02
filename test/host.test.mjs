@@ -22,13 +22,13 @@ function extractRoutes() {
     effect(factory) { this.disposer = factory() },
     webServer: { register(value) { routes.push(value); return () => {} } },
   }
-  apply(ctx)
-  return { routes, ctx }
+  const result = apply(ctx)
+  return { routes, ctx, result }
 }
 
 function extractRoute() {
-  const { routes, ctx } = extractRoutes()
-  return { route: routes.find(item => item.path === '/terminal-ambience/media'), routes: routes.map(item => item.path), ctx }
+  const { routes, ctx, result } = extractRoutes()
+  return { route: routes.find(item => item.path === '/terminal-ambience/media'), routes: routes.map(item => item.path), ctx, result }
 }
 
 function listen(handler) {
@@ -41,13 +41,14 @@ function listen(handler) {
 
 test('declares the WebServer capability and registers authenticated media + library routes', () => {
   assert.deepEqual(inject, ['webServer'])
-  const { route, routes, ctx } = extractRoute()
+  const { route, routes, ctx, result } = extractRoute()
   assert.deepEqual(routes.sort(), ['/terminal-ambience/api', '/terminal-ambience/media'])
   assert.equal(route.kind, 'prefix')
   assert.equal(route.path, '/terminal-ambience/media')
   assert.equal(route.auth, undefined, 'default required auth must be inherited')
   assert.equal(typeof route.handler, 'function')
   assert.equal(typeof ctx.disposer, 'function')
+  assert.equal(result, undefined, 'function plugins run as Cordis effects since 0.4.1-alpha.1 and must not return a non-effect value')
 })
 
 test('serves the full MP4 with media and immutable range headers', async () => {

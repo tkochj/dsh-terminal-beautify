@@ -14,12 +14,12 @@ Set an image or video as the backdrop for [DeepSeek Harness](https://github.com/
 **Quick install for Web**
 
 ```sh
-dsh plugin --profile web add dsh-terminal-beautify@1.6.0
+dsh plugin --profile web add dsh-terminal-beautify@1.6.1
 ```
 
-**Desktop** users can add `dsh-terminal-beautify@1.6.0` on the Plugins page. Open **Settings → Terminal beautification** to pause playback, adjust brightness, or try adaptive text contrast. Only importing your own images or videos requires FFmpeg and ffprobe.
+**Desktop** users can add `dsh-terminal-beautify@1.6.1` on the Plugins page. Open **Settings → Terminal beautification** to pause playback, adjust brightness, or try adaptive text contrast. Only importing your own images or videos requires FFmpeg and ffprobe.
 
-`dsh-terminal-beautify@1.6.0` · DSH Web 0.4.0-alpha.1 · DSH Desktop 0.3.0-rc.5 · ~1.7 MB core package with no bundled FFmpeg · MIT for code (see [LICENSE](LICENSE) and [NOTICE](NOTICE.md))
+`dsh-terminal-beautify@1.6.1` · DSH Web 0.4.1-alpha.2 (plus 0.4.0-alpha.1 / 0.3.0-rc.5 validation records) · DSH Desktop 0.3.0-rc.5 · ~1.7 MB core package with no bundled FFmpeg · MIT for code (see [LICENSE](LICENSE) and [NOTICE](NOTICE.md))
 
 ## Highlights
 
@@ -39,7 +39,7 @@ dsh plugin --profile web add dsh-terminal-beautify@1.6.0
 
 | Item | Requirement |
 | --- | --- |
-| DSH | Validation range for this release: **DSH Web `0.4.0-alpha.1`** and **DSH Desktop `0.3.0-rc.5`**. Both renderers use the `web` client platform (`dsh.client.platform` stays `web` in `package.json`). `engines.dsh = >=0.3.0-rc.4` is kept for compatibility with existing installs; other versions have not been individually verified. |
+| DSH | Validation range from 1.6.1: **DSH Web `0.4.1-alpha.2`** (Host routes, slots, and bundled assets; see Compatibility notes) plus the 1.5.0 / 1.6.0 records for **DSH Web `0.4.0-alpha.1`** and **DSH Desktop `0.3.0-rc.5`**. Both renderers use the `web` client platform (`dsh.client.platform` stays `web` in `package.json`). `engines.dsh = >=0.3.0-rc.4` is kept for compatibility with existing installs (it also accepts `0.4.1-alpha.2` under SemVer prerelease matching); other versions have not been individually verified. |
 | Node.js | 22+ for the host half (DSH Desktop uses its bundled runtime) |
 | Browser / renderer | A modern Chromium renderer with container query support (the Web GUI and Desktop's bundled renderer). Visibility checks prefer `Element.checkVisibility` and fall back to computed styles. |
 | `ffmpeg.exe` / `ffprobe.exe` | **Optional; required only to add new media.** Playing the bundled Miku wallpaper, pause/play, toggling beautification, and switching existing backdrops need no FFmpeg. Windows x64 supports one-click download; other platforms can install manually and choose a path. |
@@ -85,12 +85,12 @@ Before saving, both `ffmpeg.exe` and `ffprobe.exe` are checked to exist and run;
 On a machine where DSH is installed and signed in, install or upgrade from npm:
 
 ```powershell
-dsh plugin --profile web add dsh-terminal-beautify@1.6.0
+dsh plugin --profile web add dsh-terminal-beautify@1.6.1
 ```
 
-`add` updates this profile's dependency to the requested version; upgrading from 1.4.x to 1.6.0 is the same single command, with no prior uninstall needed. After installing or upgrading, confirm **dsh-terminal-beautify** shows 1.6.0 and is enabled on the Plugins page; if the UI does not update immediately, refresh the page or restart `dsh web`. For other non-desktop profiles replace `web` with the profile name (the visual backdrop library exists only in profiles with a Web client).
+`add` updates this profile's dependency to the requested version; upgrading from 1.4.x to 1.6.1 is the same single command, with no prior uninstall needed. After installing or upgrading, confirm **dsh-terminal-beautify** shows 1.6.1 and is enabled on the Plugins page; if the UI does not update immediately, refresh the page or restart `dsh web`. For other non-desktop profiles replace `web` with the profile name (the visual backdrop library exists only in profiles with a Web client).
 
-> Omitting `@1.6.0` installs npm's `latest` tag; pin the version explicitly when you need a fixed release.
+> Omitting `@1.6.1` installs npm's `latest` tag; pin the version explicitly when you need a fixed release.
 
 Upgrading on Web keeps your data: the local backdrop library, a manually selected FFmpeg path, and managed FFmpeg downloads stay in the same data directory, and the beautification preference keeps using the browser-origin `localStorage` key `dsh-terminal-ambience:beautify`. Nothing needs to be re-imported or reconfigured.
 
@@ -100,11 +100,11 @@ The desktop app exclusively manages the `desktop` profile; the `dsh` CLI shipped
 
 1. Open the DeepSeek Harness desktop app and go to its **Plugins** page.
 2. If the old `dsh-terminal-ambience` package or an older same-name `dsh-terminal-beautify` (such as 1.4.x) is installed, remove it first from its plugin detail page. The Desktop plugin manager does not overwrite third-party plugins in place by the same name; do not keep both plugins enabled.
-3. Add **`dsh-terminal-beautify@1.6.0`** from an install source (npm package, Git repository/local directory, or release tarball).
-4. After installation, if the plugin shows as turned off, choose **Enable now**; confirm **dsh-terminal-beautify** shows 1.6.0 and **Running**. If the UI does not update immediately, refresh or restart the desktop app.
+3. Add **`dsh-terminal-beautify@1.6.1`** from an install source (npm package, Git repository/local directory, or release tarball).
+4. After installation, if the plugin shows as turned off, choose **Enable now**; confirm **dsh-terminal-beautify** shows 1.6.1 and **Running**. If the UI does not update immediately, refresh or restart the desktop app.
 5. Open the right-side terminal to see the current backdrop; use **Settings → Terminal beautification** to change backdrops or inspect and prepare media tools.
 
-Desktop keeps existing data and preferences too: removing the old package from the Desktop profile and reinstalling 1.6.0 after removing 1.4.x leave the local `terminal-ambience` data directory untouched (uploaded library, manual FFmpeg paths in `tools.json`, and managed FFmpeg under `tools/ffmpeg/...` all remain), and the beautification preference stays in the desktop renderer origin's `localStorage` under `dsh-terminal-ambience:beautify`; no re-import or FFmpeg reinstall is needed. Web and Desktop each keep their beautification switch in their own renderer origin's `localStorage`, so it is not shared between them by default. The library and FFmpeg data follow **Storage and privacy**: the Desktop Host itself does not set `DSH_PROFILE_DIR`, so a normal desktop launch and the Web fallback both resolve to `<DSH_HOME or ~\.dsh>\terminal-ambience` and normally point at the same backdrop library.
+Desktop keeps existing data and preferences too: removing the old package from the Desktop profile and reinstalling 1.6.1 after removing 1.4.x leave the local `terminal-ambience` data directory untouched (uploaded library, manual FFmpeg paths in `tools.json`, and managed FFmpeg under `tools/ffmpeg/...` all remain), and the beautification preference stays in the desktop renderer origin's `localStorage` under `dsh-terminal-ambience:beautify`; no re-import or FFmpeg reinstall is needed. Web and Desktop each keep their beautification switch in their own renderer origin's `localStorage`, so it is not shared between them by default. The library and FFmpeg data follow **Storage and privacy**: the Desktop Host itself does not set `DSH_PROFILE_DIR`, so a normal desktop launch and the Web fallback both resolve to `<DSH_HOME or ~\.dsh>\terminal-ambience` and normally point at the same backdrop library.
 
 ### From GitHub source (Web / other non-desktop profiles)
 
@@ -117,21 +117,21 @@ You can also paste the repository URL or local checkout path into the install so
 
 ### From a release tarball (Web / other non-desktop profiles)
 
-GitHub Releases and `npm pack` provide `dsh-terminal-beautify-1.6.0.tgz`. Install it from DSH's plugin manager, or run:
+GitHub Releases and `npm pack` provide `dsh-terminal-beautify-1.6.1.tgz`. Install it from DSH's plugin manager, or run:
 
 ```powershell
-dsh plugin --profile web add E:\downloads\dsh-terminal-beautify-1.6.0.tgz
+dsh plugin --profile web add E:\downloads\dsh-terminal-beautify-1.6.1.tgz
 ```
 
 On Desktop, choose this tarball as the install source on the desktop app's **Plugins** page.
 
 ### Migrating from the old package
 
-The old package `dsh-terminal-ambience` is deprecated and no longer receives updates. Remove the old plugin from the plugin manager (on Desktop: the desktop app's **Plugins** page) first, then install `dsh-terminal-beautify@1.6.0` using the steps above; do not keep both enabled. The equivalent Web CLI sequence is:
+The old package `dsh-terminal-ambience` is deprecated and no longer receives updates. Remove the old plugin from the plugin manager (on Desktop: the desktop app's **Plugins** page) first, then install `dsh-terminal-beautify@1.6.1` using the steps above; do not keep both enabled. The equivalent Web CLI sequence is:
 
 ```powershell
 dsh plugin --profile web remove dsh-terminal-ambience
-dsh plugin --profile web add dsh-terminal-beautify@1.6.0
+dsh plugin --profile web add dsh-terminal-beautify@1.6.1
 ```
 
 Previously uploaded backdrops, the chosen FFmpeg path (`<dataDir>/tools.json`), managed FFmpeg, and the beautification preference keep their existing local locations and key names, so switching needs no re-import or reconfiguration. Different `DSH_HOME` / profile environments resolve their own data directories (see **Storage and privacy**).
@@ -202,6 +202,7 @@ All visible terminals in the same DSH window share one backdrop library: it open
 
 ## Compatibility notes
 
+- **1.6.1: adapted to DSH `0.4.1-alpha.2`.** Since DSH `0.4.1-alpha.1`, Cordis runs function plugins as effects, so `apply(ctx)` must return `undefined`, `null`, or a valid effect. The 1.6.0 host entry returned its internal `host` object, which made the plugin fail with `TypeError('Invalid effect')` and left every media and library route at 404. 1.6.1 no longer returns that object (`createAmbienceHost()` stays exported), and `test/host.test.mjs` now pins the contract. The client entry already returned `undefined`; its `slots.inject` / `slots.register` / `locale.register` usage is unchanged, and the terminal DOM selectors (`section[data-sidebar-terminal]`, `div:has(> .xterm)`) and `--terminal-cursor*` variables still exist in `0.4.1-alpha.2`. `engines.dsh` stays `>=0.3.0-rc.4` (which accepts `0.4.1-alpha.2` under prerelease matching).
 - For continuity with existing installations, the internal `/terminal-ambience/*` endpoints, `DSH_TERMINAL_AMBIENCE_*` environment variables, `terminal-ambience` data directory, and `dsh-terminal-ambience:beautify` browser preference key retain their original identifiers. They are implementation details, not the current npm package or repository name. Root-relative URLs are shared by Web and Desktop; Desktop forwards them through the same-origin `dsh-app://app` protocol.
 - The client portals a backdrop layer inside `section[data-sidebar-terminal]` without modifying xterm's own nodes. The settings page contributes through `settings.section`; the library renders as a body-level fixed modal. The validation range for 1.5.0 was DSH Web `0.4.0-alpha.1` and DSH Desktop `0.3.0-rc.5` (1.4.x was validated on DSH `0.3.0-rc.4`). The 1.6.0 client additions were exercised on a real DSH Web `0.4.0-alpha.1` instance (tinted smart text at original brightness, ANSI output, all three brightness positions and persistence across reload). The new 1.6.0 features have not yet been re-accepted on a real DSH Desktop `0.3.0-rc.5` window. Multi-terminal visibility also relies on `[data-sidebar-terminal]` bodies, dockkit's active markers `[data-dockkit-pane-active]` / `[data-dockkit-float-active]`, hidden-related attributes (`hidden`, `aria-hidden`, `inert`, `data-sidebar-right-open`), and the right panel's `transitionend` / `transitioncancel` events. These are undocumented host DOM conventions; if a future DSH changes them, the selectors may need updating and regression.
 - All visible terminals (up to two horizontally docked split panes plus any number of floating terminals) share one current backdrop, one backdrop library, and one set of beautification/playback settings; you cannot choose a different backdrop per pane. Backdrop and library changes sync immediately between visible terminals in the same DSH window; live updates are not guaranteed across different windows or browser tabs, which read the current backdrop stored on the Host when they remount or regain focus.

@@ -201,7 +201,7 @@ test('runtime sources contain no hardcoded loopback host, renderer origin lookup
   assert.ok(!index.includes('req.headers.host'))
 })
 
-test('package engines cover DSH 0.3.0-rc.5 and 0.4.0-alpha.1 with prereleases admitted', () => {
+test('package engines cover DSH 0.3.0-rc.5, 0.4.0-alpha.1 and 0.4.1-alpha.2 with prereleases admitted', () => {
   assert.ok(pkg.engines !== null && typeof pkg.engines === 'object', 'package must declare engines')
   assert.equal(typeof pkg.engines.dsh, 'string', 'engines.dsh must be a semver range string')
   const range = pkg.engines.dsh.trim()
@@ -215,6 +215,7 @@ test('package engines cover DSH 0.3.0-rc.5 and 0.4.0-alpha.1 with prereleases ad
   // ">=0.3.0-rc.4" declaration already accepts 0.4.0-alpha.1 at runtime.
   assert.equal(satisfies('0.3.0-rc.5', range), true, 'engines.dsh ' + range + ' must accept DSH 0.3.0-rc.5')
   assert.equal(satisfies('0.4.0-alpha.1', range), true, 'engines.dsh ' + range + ' must accept DSH 0.4.0-alpha.1')
+  assert.equal(satisfies('0.4.1-alpha.2', range), true, 'engines.dsh ' + range + ' must accept DSH 0.4.1-alpha.2')
   assert.equal(satisfies('0.2.0', range), false, 'the range must not be a wildcard that admits unsupported releases')
   assert.equal(satisfies('0.1.0', range), false)
   assert.equal(satisfies('0.2.9', range), false)

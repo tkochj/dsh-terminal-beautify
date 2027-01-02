@@ -64,7 +64,9 @@ export function apply(ctx, options = {}) {
     path: API_PREFIX,
     handler: host.apiHandler,
   }), 'terminal-ambience: library api')
-  return host
+  // Function plugins run as Cordis effects since DSH 0.4.1-alpha.1: the return
+  // value must be undefined, null, or a valid effect. Returning the host object
+  // fails the fiber with TypeError('Invalid effect').
 }
 
 async function serveMedia(store, req, res) {
